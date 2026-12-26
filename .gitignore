@@ -1,0 +1,7 @@
+# Everything in this folder is private unless it is listed here.
+# Add one line per client folder that should be public.
+/*
+!/.gitignore
+!/igmg-herzberg/
+
+.DS_Store
