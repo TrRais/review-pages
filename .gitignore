@@ -2,7 +2,7 @@
 # Add one line per client folder that should be public.
 /*
 !/.gitignore
-# offline: !/igmg-herzberg/
-# offline: !/auto-vision-herzberg/
+!/igmg-herzberg/
+!/auto-vision-herzberg/
 
 .DS_Store
