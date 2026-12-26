@@ -251,6 +251,9 @@
     stroke-linejoin: round;
   }
 
+  /* Moved off screen, because many bots skip fields set to display: none */
+  .trap { position: absolute; left: -9999px; }
+
   .visually-hidden {
     position: absolute;
     width: 1px;
@@ -302,6 +305,12 @@
       <div class="reveal" id="reasonReveal" inert><div>
         <textarea id="reason" maxlength="4000"></textarea>
       </div></div>
+
+      <!-- Honeypot: invisible to people, but simple bots fill it in -->
+      <div class="trap" aria-hidden="true">
+        <label for="website">Website</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
 
       <p class="error" id="error" role="alert" hidden></p>
 
@@ -550,12 +559,15 @@ const TRANSLATIONS = {
     submitBtn.textContent = text.sending;
 
     try {
-      await sendFeedback({
+      const payload = {
         rating: rating,
         reason: reasonBox.value.trim(),
         timestamp: new Date().toISOString(),
         clientName: CLIENT_CONFIG.clientName
-      });
+      };
+      const trap = $("website").value;
+      if (trap) payload.website = trap; // the script files this under "Spam"
+      await sendFeedback(payload);
       showThankYou();
     } catch (err) {
       // Restore the form. The rating and typed text are still in place.
